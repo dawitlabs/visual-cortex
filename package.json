@@ -1,0 +1,13 @@
+{
+  "name": "visual-cortex",
+  "private": true,
+  "scripts": {
+    "test": "node bench.ts && node transforms.cts && node --test test.ts"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "playwright-core": "1.66.0",
+    "pngjs": "7.0.0"
+  },
+  "type": "module"
+}
