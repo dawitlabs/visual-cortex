@@ -26,6 +26,17 @@ python3 trial.py selftest
 
 The browser run writes 500 cases under `cases/` and an answer key to `key.json`. Each opaque case directory contains numbered PNGs in chronological order and an `input.json` with the rule, units and measured trace. The additional SVG experiment writes `transforms.json` and 15 images under `transforms/`. Running again regenerates these outputs. The self-test uses the key to exercise scoring locally. No model or API key is needed for these commands.
 
+## R02 · Visual Representation Protocol
+
+Each case now includes a versioned `vrp.json` with expected values, ordered events, observations, confidence thresholds and frame hashes. See the [protocol guide](protocol/README.md), [JSON Schema](protocol/vrp.schema.json) and [examples](examples).
+
+~~~sh
+npm run test:protocol
+node protocol/cli.ts examples/interaction.json
+~~~
+
+The slider example intentionally reports a violation at tick 1 and exits 1. Missing or conflicting evidence can produce an unknown result.
+
 ## R01.2 corpus
 
 Ten templates × 25 parameter settings × two versions = **500 cases**. Each pair contains one correct control and one injected defect. Variants within a template are related. They are not independent samples of real-world applications.
@@ -66,7 +77,7 @@ Run `node transforms.cts` to compare SVG local bounds, viewport bounds and visib
 
 ## Project status
 
-Research benchmark. A general visual representation protocol, reusable inspectors, native adapters and MCP integration are future work. See [the research notes](RESEARCH.md) for the evaluation design.
+Research benchmark. VRP 0.1.0 supports numeric traces. General-purpose inspectors, native adapters and MCP integration are future work. See [the research notes](RESEARCH.md) for the evaluation design.
 
 ## License
 

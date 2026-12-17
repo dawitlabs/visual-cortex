@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "id": "case-27a843be02399af6",
+  "kind": "chart",
+  "intent": "Bar height must encode 40 users at 2 SVG units per user from zero.",
+  "replay": {
+    "adapter": "r012",
+    "scenario": "case-27a843be02399af6",
+    "variant": 0,
+    "clock": "logical"
+  },
+  "metrics": [
+    {
+      "id": "height",
+      "unit": "svg-unit",
+      "space": "svg-local",
+      "expected": [
+        80
+      ],
+      "operator": "eq",
+      "minConfidence": 1,
+      "tolerance": 0
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "e0",
+      "action": "initial"
+    }
+  ],
+  "frames": [
+    {
+      "tick": 0,
+      "sha256": "b8b547a14d6bb1902b5c4df368c827a660683a09c793fe951447766622178058",
+      "observations": [
+        {
+          "metric": "height",
+          "source": "svg",
+          "method": "rect.getBBox().height",
+          "value": 84,
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

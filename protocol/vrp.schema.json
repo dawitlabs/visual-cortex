@@ -1,0 +1,240 @@
+{
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:visual-cortex:vrp:0.1.0",
+  "title": "Visual Representation Protocol",
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "kind",
+    "intent",
+    "replay",
+    "metrics",
+    "events",
+    "frames"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+      "type": "string"
+    },
+    "kind": {
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+      "type": "string"
+    },
+    "intent": {
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "replay": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "adapter",
+        "scenario",
+        "variant",
+        "clock"
+      ],
+      "properties": {
+        "adapter": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+          "type": "string"
+        },
+        "scenario": {
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+          "type": "string"
+        },
+        "variant": {
+          "minimum": 0,
+          "maximum": 9999,
+          "type": "integer"
+        },
+        "clock": {
+          "const": "logical",
+          "type": "string"
+        }
+      }
+    },
+    "metrics": {
+      "minItems": 1,
+      "maxItems": 64,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "unit",
+          "space",
+          "operator",
+          "expected",
+          "tolerance",
+          "minConfidence"
+        ],
+        "properties": {
+          "id": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+            "type": "string"
+          },
+          "unit": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+            "type": "string"
+          },
+          "space": {
+            "anyOf": [
+              {
+                "const": "svg-local",
+                "type": "string"
+              },
+              {
+                "const": "viewport",
+                "type": "string"
+              },
+              {
+                "const": "canvas",
+                "type": "string"
+              },
+              {
+                "const": "data",
+                "type": "string"
+              }
+            ]
+          },
+          "operator": {
+            "anyOf": [
+              {
+                "const": "eq",
+                "type": "string"
+              },
+              {
+                "const": "lte",
+                "type": "string"
+              }
+            ]
+          },
+          "expected": {
+            "minItems": 1,
+            "maxItems": 10000,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "tolerance": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "minConfidence": {
+            "minimum": 0,
+            "maximum": 1,
+            "type": "number"
+          }
+        }
+      }
+    },
+    "events": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "tick",
+          "action"
+        ],
+        "properties": {
+          "id": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+            "type": "string"
+          },
+          "tick": {
+            "minimum": 0,
+            "maximum": 9999,
+            "type": "integer"
+          },
+          "action": {
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "cause": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "frames": {
+      "maxItems": 10000,
+      "type": "array",
+      "items": {
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tick",
+          "sha256",
+          "observations"
+        ],
+        "properties": {
+          "tick": {
+            "minimum": 0,
+            "maximum": 9999,
+            "type": "integer"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "observations": {
+            "maxItems": 256,
+            "type": "array",
+            "items": {
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "metric",
+                "source",
+                "method",
+                "value",
+                "confidence"
+              ],
+              "properties": {
+                "metric": {
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+                  "type": "string"
+                },
+                "source": {
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$",
+                  "type": "string"
+                },
+                "method": {
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "confidence": {
+                  "minimum": 0,
+                  "maximum": 1,
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

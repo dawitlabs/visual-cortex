@@ -1,0 +1,87 @@
+{
+  "version": "0.1.0",
+  "id": "case-37f3c0907243f553",
+  "kind": "interaction",
+  "intent": "At slider positions 1, 2 and 3, count must equal position times 10.",
+  "replay": {
+    "adapter": "r012",
+    "scenario": "case-37f3c0907243f553",
+    "variant": 0,
+    "clock": "logical"
+  },
+  "metrics": [
+    {
+      "id": "count",
+      "unit": "items",
+      "space": "data",
+      "expected": [
+        10,
+        20,
+        30
+      ],
+      "operator": "eq",
+      "minConfidence": 1,
+      "tolerance": 0
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "e0",
+      "action": "initial"
+    },
+    {
+      "tick": 1,
+      "id": "e1",
+      "action": "ArrowRight",
+      "cause": "e0"
+    },
+    {
+      "tick": 2,
+      "id": "e2",
+      "action": "ArrowRight",
+      "cause": "e1"
+    }
+  ],
+  "frames": [
+    {
+      "tick": 0,
+      "sha256": "f595aa4ffed8272dcc47bf991b5fdcd084318ac68ca13af81aa2962c98305382",
+      "observations": [
+        {
+          "metric": "count",
+          "source": "dom",
+          "method": "read output after input",
+          "value": 10,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "tick": 1,
+      "sha256": "f9033664177f2028a2549d0b470458c886c47f04d44acce708d37ec6fabcd467",
+      "observations": [
+        {
+          "metric": "count",
+          "source": "dom",
+          "method": "read output after input",
+          "value": 10,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "tick": 2,
+      "sha256": "390ed35fcf837a82f5d5a9361b3a1ba0563bd1fc8932687dd8c941d5be4c22cd",
+      "observations": [
+        {
+          "metric": "count",
+          "source": "dom",
+          "method": "read output after input",
+          "value": 30,
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "id": "case-9f6f6995e0a0bf5b",
+  "kind": "graph",
+  "intent": "Follow the arrow from A10 to B10.",
+  "replay": {
+    "adapter": "r012",
+    "scenario": "case-9f6f6995e0a0bf5b",
+    "variant": 0,
+    "clock": "logical"
+  },
+  "metrics": [
+    {
+      "id": "tipX",
+      "unit": "svg-unit",
+      "space": "svg-local",
+      "expected": [
+        230
+      ],
+      "operator": "eq",
+      "minConfidence": 1,
+      "tolerance": 0
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "e0",
+      "action": "initial"
+    }
+  ],
+  "frames": [
+    {
+      "tick": 0,
+      "sha256": "04caf8b21bb51e030ad5f8d81966d0215bdafbf9d6e6c91d9ba03c7d278c9d73",
+      "observations": [
+        {
+          "metric": "tipX",
+          "source": "svg",
+          "method": "polygon first vertex x",
+          "value": 70,
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

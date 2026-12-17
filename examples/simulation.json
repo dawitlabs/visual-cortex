@@ -1,0 +1,87 @@
+{
+  "version": "0.1.0",
+  "id": "case-a74ad03626f76754",
+  "kind": "simulation",
+  "intent": "Account for 10 packets at all three ticks, with no duplication or loss.",
+  "replay": {
+    "adapter": "r012",
+    "scenario": "case-a74ad03626f76754",
+    "variant": 0,
+    "clock": "logical"
+  },
+  "metrics": [
+    {
+      "id": "total",
+      "unit": "packets",
+      "space": "data",
+      "expected": [
+        10,
+        10,
+        10
+      ],
+      "operator": "eq",
+      "minConfidence": 1,
+      "tolerance": 0
+    }
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "id": "e0",
+      "action": "initial"
+    },
+    {
+      "tick": 1,
+      "id": "e1",
+      "action": "step",
+      "cause": "e0"
+    },
+    {
+      "tick": 2,
+      "id": "e2",
+      "action": "step",
+      "cause": "e1"
+    }
+  ],
+  "frames": [
+    {
+      "tick": 0,
+      "sha256": "5980ce8e137a1faf931ce2fefd3d40e0d1d00e659e379f491d9190872ec1ef53",
+      "observations": [
+        {
+          "metric": "total",
+          "source": "dom",
+          "method": "sum displayed packet counts",
+          "value": 10,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "tick": 1,
+      "sha256": "e19e803ece8b3e3790a0add06735a206e805f23e866a11f80b12bb613177e80b",
+      "observations": [
+        {
+          "metric": "total",
+          "source": "dom",
+          "method": "sum displayed packet counts",
+          "value": 9,
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "tick": 2,
+      "sha256": "2c9450f25b4f82ff6b5c7275f0cede2cd1a5b31c4b5d119c0aba819db2505e3f",
+      "observations": [
+        {
+          "metric": "total",
+          "source": "dom",
+          "method": "sum displayed packet counts",
+          "value": 10,
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}
